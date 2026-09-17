@@ -1,0 +1,12 @@
+Debug/
+Release/
+*.o
+*.d
+*.su
+*.map
+*.elf
+*.pdsbak
+*.pdsrun
+*.workspace*
+.DS_Store
+Thumbs.db
