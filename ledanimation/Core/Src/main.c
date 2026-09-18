@@ -93,37 +93,44 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  	  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 0);
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, 1);
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, 1);
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, 1);
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_9, 1);
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_10, 0);
-	      HAL_Delay(3000);
+	     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, 1);
+	     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 1);
+	     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, 1);
+	     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, 1);
+	     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, 1);
+	     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_9, 1);
+	     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_10, 1);
+	     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_11, 1);
+	     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_12, 1);
+	     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_13, 1);
+	     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_14, 1);
+	  	 HAL_GPIO_WritePin(GPIOA, GPIO_PIN_15, 1);
+	  	 HAL_Delay(1000);
+	  	 HAL_GPIO_WritePin(GPIOA,GPIO_PIN_4,0);
+	     HAL_Delay(1000);
+	     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 0);
+	     HAL_Delay(1000);
+	     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, 0);
+	     HAL_Delay(1000);
+	     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, 0);
+	     HAL_Delay(1000);
+	     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, 0);
+	     HAL_Delay(1000);
+	     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_9, 0);
+	     HAL_Delay(1000);
+	     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_10, 0);
+	     HAL_Delay(1000);
+	     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_11, 0);
+	     HAL_Delay(1000);
+	     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_12, 0);
+	     HAL_Delay(1000);
+	     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_13, 0);
+	     HAL_Delay(1000);
+	     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_14, 0);
+	     HAL_Delay(1000);
+	     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_15, 0);
+	     HAL_Delay(1000);
 
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 0);
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, 1);
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, 1);
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, 1);
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_9, 0);
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_10, 1);
-	      HAL_Delay(2000);
-
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 1);
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, 1);
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, 0);
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, 0);
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_9, 1);
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_10, 1);
-	      HAL_Delay(3000);
-
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 1);
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, 0);
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, 1);
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, 0);
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_9, 1);
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_10, 1);
-	      HAL_Delay(2000);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -179,13 +186,16 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOA_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, RED_LED_Pin|YELLOW_LED_Pin|GREEN_LED_Pin|RED2_Pin
-                          |YELLOW2_Pin|GREEN2_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4|GPIO_PIN_5|GPIO_PIN_6|GPIO_PIN_7
+                          |GPIO_PIN_8|GPIO_PIN_9|GPIO_PIN_10|GPIO_PIN_11
+                          |GPIO_PIN_12|GPIO_PIN_13|GPIO_PIN_14|GPIO_PIN_15, GPIO_PIN_RESET);
 
-  /*Configure GPIO pins : RED_LED_Pin YELLOW_LED_Pin GREEN_LED_Pin RED2_Pin
-                           YELLOW2_Pin GREEN2_Pin */
-  GPIO_InitStruct.Pin = RED_LED_Pin|YELLOW_LED_Pin|GREEN_LED_Pin|RED2_Pin
-                          |YELLOW2_Pin|GREEN2_Pin;
+  /*Configure GPIO pins : PA4 PA5 PA6 PA7
+                           PA8 PA9 PA10 PA11
+                           PA12 PA13 PA14 PA15 */
+  GPIO_InitStruct.Pin = GPIO_PIN_4|GPIO_PIN_5|GPIO_PIN_6|GPIO_PIN_7
+                          |GPIO_PIN_8|GPIO_PIN_9|GPIO_PIN_10|GPIO_PIN_11
+                          |GPIO_PIN_12|GPIO_PIN_13|GPIO_PIN_14|GPIO_PIN_15;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
